@@ -1,0 +1,41 @@
+first we make a project 
+npm create vite 
+select react+js
+npm i
+-------------------------------------------------------------
+package install
+npm i react-router-dom axios react-hook-form
+-------------------------------------------------------------
+config the tailwind css 
+#tailwind css 4th
+npm install tailwindcss @tailwindcss/vite
+
+vite.config.js --> plugins
+index.css taaiwind css import
+--------------------------------------------------------------
+app.jsx -->remove import of css app.css
+main.jsx--> add css in @tailwind
+
+folder structure:
+ src:
+  components(reusable component)
+  hooks
+  pages(static pages)
+  router : AppRouter.jsx
+
+
+----------------------------------------------------------------
+make login & signup page 
+outlet: to load child components
+----------------------------------------------------------------
+make user baser role
+1)buyer
+2)seller
+3)admin
+
+----------------------------------------------------------------
+AppRouter -> make router object and wrap with <RouterProvider>
+also in router obj.
+createBrowserRouter
+One obj for one url
+------------------------------------------------------------------
