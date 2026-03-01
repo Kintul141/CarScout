@@ -1,12 +1,32 @@
 const express=require('express');
 const app=express();
-
+const cors=require('cors');
 const dbConnection=require('./src/utils/dbConnection');
 dbConnection.dbConnection();
 
+app.use(cors({
+    origin:"http://localhost:5173",
+    credentials:true
+}));
 
+
+app.use(express.json());
 app.get('/',(req,res)=>{
     res.send('Hello World!');
+});
+
+const userRoutes=require('./src/routes/UserRoutes');
+app.use('/user',userRoutes);
+
+const carRoutes=require('./src/routes/CarRoutes');
+app.use('/car',carRoutes);
+
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({
+        success: false,
+        message: err.message || 'Internal server error'
+    });
 });
 
 
