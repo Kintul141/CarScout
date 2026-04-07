@@ -24,7 +24,15 @@ const userSchema = new mongoose.Schema({
         enum: ['admin', 'buyer', 'seller'],
         type: String,
         default: 'buyer'
+    },
+    isActive: {
+        type: Boolean,
+        default: true
+    },
+    avatarUrl: {
+        type: String,
+        default: ''
     }
-});
+}, { timestamps: true });
 
 module.exports = mongoose.model('User', userSchema);

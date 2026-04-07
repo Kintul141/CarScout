@@ -1,8 +1,8 @@
-import axios from 'axios'
 import React from 'react'
 import { useForm } from 'react-hook-form'
 import { Outlet, Link, useNavigate } from "react-router-dom";
 import LoginCar from "../assets/LoginCar.png";
+import { api } from '../utils/api';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -16,7 +16,7 @@ const Signup = () => {
     try {
       const { confirmPassword, ...payload } = data;
 
-      const res = await axios.post("http://localhost:3000/user/register", payload);
+      const res = await api.post("/user/register", payload);
 
       if (res.status === 201) {
         alert("User added successfully!");

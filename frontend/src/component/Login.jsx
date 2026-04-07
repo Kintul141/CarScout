@@ -1,19 +1,20 @@
 import React from "react";
 import { Outlet, Link, useNavigate } from "react-router-dom";
 import LoginCar from "../assets/LoginCar.png";
-import axios from "axios";
 import { useForm } from "react-hook-form";
+import { api } from "../utils/api";
+import { getHomePathByRole, setStoredUser } from "../utils/auth";
 
 export const Login = () => {
     const {register,handleSubmit,formState:{errors, isSubmitting}}=useForm();
     const navigate=useNavigate();
     const submitHandler=async(data)=>{
         try {
-          const res = await axios.post("http://localhost:3000/user/login", data);
+          const res = await api.post("/user/login", data);
           if (res.status === 200) {
-            localStorage.setItem("carscout_user", JSON.stringify(res.data.data));
+            setStoredUser(res.data.data);
             alert("Login success");
-            navigate("/buyerhome");
+            navigate(getHomePathByRole(res.data.data.role));
           }
         } catch (error) {
           alert(error?.response?.data?.message || "Login failed");
@@ -66,7 +67,7 @@ export const Login = () => {
             </button>
           </form>
           <p className="text-left text-sm" style={{marginTop: "14px"}}>
-            <Link to="signup" className="text-slate-700 no-underline">
+            <Link to="/signup" className="text-slate-700 no-underline">
               New user? <Link to="/signup" className="text-orange-600 underline font-semibold hover:no-underline">Signup</Link>
             </Link>
           </p>

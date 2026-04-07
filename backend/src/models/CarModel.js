@@ -4,6 +4,7 @@ const Schema = mongoose.Schema
 
 const CarSchema = new Schema({
   // Core Vehicle Info
+  carId: { type: Number, unique: true, required: true },
   make: { type: String, required: true },
   model: { type: String, required: true },
   year: { type: Number, required: true },
@@ -18,12 +19,15 @@ const CarSchema = new Schema({
   // Listing Content
   description: { type: String, required: true },
   photos: [{ type: String }], // Array of strings for image URLs
+  location: { type: String, default: '' },
+  fuelType: { type: String, default: '' },
+  transmission: { type: String, default: '' },
   
   // Condition/Inspection
   conditionReport: {
     engineStatus: String,
     hasAccidents: { type: Boolean, default: false }
   }
-})
+}, { timestamps: true })
 
 module.exports = mongoose.model("Car", CarSchema)

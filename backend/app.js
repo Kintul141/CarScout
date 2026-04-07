@@ -21,6 +21,12 @@ app.use('/user',userRoutes);
 const carRoutes=require('./src/routes/CarRoutes');
 app.use('/car',carRoutes);
 
+const chatRoutes = require('./src/routes/ChatRoutes');
+app.use('/chat', chatRoutes);
+
+const paymentRoutes = require('./src/routes/PaymentRoutes');
+app.use('/payment', paymentRoutes);
+
 app.use((err, req, res, next) => {
     console.error(err);
     res.status(500).json({
